@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Image Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Image Gallery</h2>
+
+<div class="gallery">
+  <img src="img1.jpg" alt="Image 1">
+  <img src="img2.jpg" alt="Image 2">
+  <img src="img3.jpg" alt="Image 3">
+  <img src="img4.jpg" alt="Image 4">
+</div>
+
+<div id="popup">
+  <span>&times;</span>
+  <img id="popup-img">
+</div>
+
+<script>
+  const images = document.querySelectorAll(".gallery img");
+  const popup = document.getElementById("popup");
+  const popupImg = document.getElementById("popup-img");
+  const close = document.querySelector("#popup span");
+
+  images.forEach(img => {
+    img.addEventListener("click", () => {
+      popup.style.display = "flex";
+      popupImg.src = img.src;
+    });
+  });
+
+  close.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
